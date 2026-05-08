@@ -1,0 +1,192 @@
+
+<h2 class="sr-only">Activewear brand launch roadmap — interactive checklist with phases and tasks</h2>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.roadmap { padding: 1.5rem 0; }
+.phase { margin-bottom: 1rem; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+.phase-header { padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+.phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--border-radius-md); white-space: nowrap; }
+.phase-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+.phase-progress { font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+.phase-chevron { font-size: 14px; color: var(--color-text-secondary); transition: transform 0.2s; }
+.phase-chevron.open { transform: rotate(180deg); }
+.phase-body { border-top: 0.5px solid var(--color-border-tertiary); }
+.task { display: flex; align-items: flex-start; gap: 12px; padding: 0.75rem 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); transition: background 0.15s; }
+.task:last-child { border-bottom: none; }
+.task:hover { background: var(--color-background-secondary); }
+.task.done .task-text { color: var(--color-text-secondary); text-decoration: line-through; }
+.task input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; width: 16px; height: 16px; cursor: pointer; accent-color: #1D9E75; }
+.task-content { flex: 1; }
+.task-text { font-size: 14px; color: var(--color-text-primary); line-height: 1.5; }
+.task-note { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.5; }
+.tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); margin-right: 6px; margin-top: 4px; }
+.tag-product { background: #E1F5EE; color: #0F6E56; }
+.tag-biz { background: #E6F1FB; color: #185FA5; }
+.tag-web { background: #FAEEDA; color: #854F0B; }
+.progress-bar-wrap { height: 4px; background: var(--color-background-secondary); }
+.progress-bar { height: 4px; background: #1D9E75; transition: width 0.3s; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; text-align: center; }
+.stat-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<div class="roadmap">
+  <div class="summary">
+    <div class="stat"><div class="stat-num" id="s-done">0</div><div class="stat-label">完成</div></div>
+    <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">总任务</div></div>
+    <div class="stat"><div class="stat-num" id="s-pct">0%</div><div class="stat-label">整体进度</div></div>
+    <div class="stat"><div class="stat-num" id="s-phase">1</div><div class="stat-label">当前阶段</div></div>
+  </div>
+  <div id="phases"></div>
+</div>
+
+<script>
+const phases = [
+  {
+    id: 1, title: "阶段一：产品选品 & 卖点定义",
+    color: "#E1F5EE", textColor: "#0F6E56", badge: "第一阶段",
+    tasks: [
+      { text: "与 Melena 头脑风暴：锁定 3–5 个产品类目", note: "例：瑜伽裤、运动内衣、健身手套、运动袜、压缩裤", tags: ["product"] },
+      { text: "每个产品类目写出 1–3 个核心卖点（5秒内能表达）", note: "痛点示例：防夹臀、高腰收腹、不透明、透气排汗、增强抓握力", tags: ["product"] },
+      { text: "研究竞品：TikTok / Instagram 上同类产品最高互动的卖点是什么", note: "关注评论区用户反馈，找真实痛点", tags: [] },
+      { text: "确定目标受众画像", note: "北美女性，年龄段、健身场景、消费能力", tags: ["biz"] },
+      { text: "确认品牌名称方向（可先用临时名，后续注册商标）", note: "建议查询 USPTO / CIPO 商标数据库", tags: ["biz"] },
+    ]
+  },
+  {
+    id: 2, title: "阶段二：1688 选品 & 样品采购",
+    color: "#FAEEDA", textColor: "#854F0B", badge: "第二阶段",
+    tasks: [
+      { text: "在 1688 按卖点关键词搜索，初筛 5–10 款/类目候选产品", note: "关注：材质参数、MOQ、评价、月销量", tags: ["product"] },
+      { text: "整理候选产品对照表（含图片链接、价格、供应商联系方式）", note: "用飞书/Notion 建共享文档", tags: ["product","biz"] },
+      { text: "安排国内朋友代为下单样品并收货", note: "每款至少下 1–2 件，尽量多色", tags: ["product"] },
+      { text: "远程试穿评估（视频通话）：Melena 制定评分标准", note: "评估维度：版型、材质手感、功能性（防透/支撑/弹性）、外观", tags: ["product"] },
+      { text: "决定是否将样品寄到加拿大 or 旅行时携带回来", note: "邮寄预估周期 2–3 周；出行携带则需提前计划", tags: ["product","biz"] },
+      { text: "Melena 实物穿戴测试：最终确认产品清单（初期 2–3 款主推）", note: "这是最关键的一步，确认后再谈价格", tags: ["product"] },
+    ]
+  },
+  {
+    id: 3, title: "阶段三：供应链 & 报价谈判",
+    color: "#E6F1FB", textColor: "#185FA5", badge: "第三阶段",
+    tasks: [
+      { text: "整理最终选品清单发给代理（货代/采购代理）", note: "包含：产品链接、规格要求、期望月采购量", tags: ["biz"] },
+      { text: "代理联系供应商获取一件代发价格", note: "确认：单价、起批量、发货周期、包装方式", tags: ["biz"] },
+      { text: "评估是否支持定制吊牌/Logo印刷（品牌化）", note: "前期量小可先用白标；达到一定量再定制", tags: ["biz","product"] },
+      { text: "确认退换货政策 & 质检流程", note: "要求供应商提供质检报告或样品对版确认", tags: ["biz"] },
+      { text: "计算产品成本结构：货价 + 运费 + 平台费 + 广告占比 → 定售价", note: "目标毛利率建议 ≥ 60%（DTC独立站标准）", tags: ["biz"] },
+    ]
+  },
+  {
+    id: 4, title: "阶段四：品牌 & 网站搭建",
+    color: "#EEEDFE", textColor: "#534AB7", badge: "第四阶段",
+    tasks: [
+      { text: "确认独立站归属：挂在 mytherapy 旗下 or 全新独立品牌店", note: "建议：新品牌独立 Shopify 店，更利于后期融资/出售/扩展", tags: ["web","biz"] },
+      { text: "注册域名 & 搭建 Shopify 独立站", note: "选主题、配色系统、字体——与品牌调性对齐", tags: ["web"] },
+      { text: "产品页面撰写：标题/卖点子弹/尺码表/FAQ", note: "每个卖点要对应解决的痛点，前3条最重要", tags: ["web"] },
+      { text: "设置支付（Shopify Payments / PayPal）& 物流规则", note: "北美免费运费门槛、退换货政策页面", tags: ["web","biz"] },
+      { text: "安装基础 App：邮件营销 / 评论插件 / 弃购挽回", note: "推荐：Klaviyo + Judge.me + Postscript", tags: ["web"] },
+      { text: "配置 Meta Pixel & Google Analytics 4", note: "上线前必须完成，否则广告数据丢失", tags: ["web","biz"] },
+    ]
+  },
+  {
+    id: 5, title: "阶段五：素材制作 & 内容策划",
+    color: "#FAECE7", textColor: "#993C1D", badge: "第五阶段",
+    tasks: [
+      { text: "Melena 拍摄产品穿戴视频（主广告素材）", note: "每款产品：15s Hook版 + 30s 对比版 + 60s 评测版", tags: [] },
+      { text: "Melena 拍摄产品静态图（白底图 + 生活场景图）", note: "每款至少8张，含细节特写（材质/接缝/腰带）", tags: [] },
+      { text: "AI 生成补充素材（若实拍不足）", note: "工具：Midjourney / Adobe Firefly / Canva AI", tags: ["web"] },
+      { text: "制作广告创意：突出 5 秒内可感知的核心卖点", note: "A/B 测试方向：问题导入型 vs 效果展示型", tags: ["biz"] },
+      { text: "规划 UGC / 社媒内容日历（TikTok + IG）", note: "发布节奏：上线前 1 周预热，上线后持续输出", tags: [] },
+    ]
+  },
+  {
+    id: 6, title: "阶段六：广告投放 & 市场测试",
+    color: "#EAF3DE", textColor: "#3B6D11", badge: "第六阶段",
+    tasks: [
+      { text: "Meta 广告账户搭建 & 像素验证", note: "Business Manager → Ad Account → Pixel → Conversions API", tags: ["biz","web"] },
+      { text: "冷启动广告：3–5 个广告组，宽泛定向，测素材", note: "每天预算 $20–50/组，跑 5–7 天收数据", tags: ["biz"] },
+      { text: "监控核心指标：CPC / CTR / ATC率 / 购买转化率 / ROAS", note: "前7天重点看 CTR 和 ATC；转化跑满再看 ROAS", tags: ["biz"] },
+      { text: "同步 TikTok / IG 自然流量发布", note: "付费 + 自然双轨并行，降低获客成本", tags: ["biz"] },
+      { text: "收集首批顾客反馈（问卷 / 评论 / DM）", note: "了解：购买动机、实际使用感受、改进建议", tags: ["biz"] },
+    ]
+  },
+  {
+    id: 7, title: "阶段七：复盘 & 决策节点",
+    color: "#F1EFE8", textColor: "#444441", badge: "第七阶段",
+    tasks: [
+      { text: "广告数据复盘：哪款产品 / 哪个素材 ROAS 最高", note: "淘汰 ROAS < 1.5 的产品线，加倍投入 > 2.5 的", tags: ["biz"] },
+      { text: "顾客画像复盘：实际买家 vs 预设受众是否一致", note: "若出现偏差，调整广告定向 & 产品文案方向", tags: ["biz"] },
+      { text: "供应链复盘：备货量、交期、质量稳定性评估", note: "决定是否升级为长期合作供应商 + 定制 Logo", tags: ["biz","product"] },
+      { text: "决策：继续扩规模 / 调整产品 / 暂停 & 重选品", note: "数据支撑决策，避免情绪化判断", tags: ["biz"] },
+      { text: "若继续：规划 SKU 扩展 & 下一轮广告预算", note: "目标：找到 1 款可规模化的「英雄产品」", tags: ["biz","product"] },
+    ]
+  }
+];
+
+const tagLabels = { product: "选品", biz: "商业", web: "网站" };
+const tagClass = { product: "tag-product", biz: "tag-biz", web: "tag-web" };
+
+const container = document.getElementById('phases');
+const state = {};
+let totalTasks = 0;
+
+phases.forEach(phase => {
+  const phaseEl = document.createElement('div');
+  phaseEl.className = 'phase';
+  const taskCount = phase.tasks.length;
+  totalTasks += taskCount;
+  state[phase.id] = new Array(taskCount).fill(false);
+
+  phaseEl.innerHTML = `
+    <div class="progress-bar-wrap"><div class="progress-bar" id="bar-${phase.id}" style="width:0%"></div></div>
+    <div class="phase-header" onclick="togglePhase(${phase.id})">
+      <span class="phase-badge" style="background:${phase.color};color:${phase.textColor}">${phase.badge}</span>
+      <span class="phase-title">${phase.title}</span>
+      <span class="phase-progress" id="prog-${phase.id}">0 / ${taskCount}</span>
+      <i class="ti ti-chevron-down phase-chevron open" id="chev-${phase.id}" aria-hidden="true"></i>
+    </div>
+    <div class="phase-body" id="body-${phase.id}">
+      ${phase.tasks.map((t, i) => `
+        <label class="task" id="task-${phase.id}-${i}">
+          <input type="checkbox" onchange="toggle(${phase.id},${i},this.checked)" aria-label="${t.text}">
+          <div class="task-content">
+            <div class="task-text">${t.text}</div>
+            ${t.note ? `<div class="task-note">${t.note}</div>` : ''}
+            <div>${t.tags.map(tag => `<span class="tag ${tagClass[tag]}">${tagLabels[tag]}</span>`).join('')}</div>
+          </div>
+        </label>
+      `).join('')}
+    </div>
+  `;
+  container.appendChild(phaseEl);
+});
+
+document.getElementById('s-total').textContent = totalTasks;
+
+function togglePhase(id) {
+  const body = document.getElementById('body-' + id);
+  const chev = document.getElementById('chev-' + id);
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  chev.classList.toggle('open', !isOpen);
+}
+
+function toggle(phaseId, taskIdx, checked) {
+  state[phaseId][taskIdx] = checked;
+  const taskEl = document.getElementById(`task-${phaseId}-${taskIdx}`);
+  taskEl.classList.toggle('done', checked);
+
+  const done = state[phaseId].filter(Boolean).length;
+  const total = state[phaseId].length;
+  document.getElementById('prog-' + phaseId).textContent = `${done} / ${total}`;
+  document.getElementById('bar-' + phaseId).style.width = `${(done/total)*100}%`;
+
+  const allDone = Object.values(state).flat().filter(Boolean).length;
+  document.getElementById('s-done').textContent = allDone;
+  document.getElementById('s-pct').textContent = Math.round((allDone / totalTasks) * 100) + '%';
+
+  const currentPhase = phases.findIndex(p => state[p.id].some(v => !v));
+  document.getElementById('s-phase').textContent = currentPhase === -1 ? phases.length : (currentPhase + 1);
+}
+</script>
